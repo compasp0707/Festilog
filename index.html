@@ -102,15 +102,15 @@ h2,.bd h3{border-bottom:1px solid var(--line);padding-bottom:8px;margin-left:0;m
 .day[aria-pressed=true] span,.pkd .s,.pkd .e{color:var(--on)}.demo{padding:4px 20px 0}
 #ask{border:1px solid #ffffff59}
 .top4{display:block;padding:9px 8px 8px}.geld{display:flex;gap:4px 22px;flex-wrap:wrap;padding:0 6px 8px}.vier{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;border-top:1px solid #ffffff59;padding-top:8px}.vier button{min-height:52px;border-radius:10px;padding:5px 2px;text-align:center;font-size:13px;line-height:1.2;white-space:nowrap}.vier [aria-pressed=true]{background:var(--acc);color:var(--on)}.view{padding-top:14px}
-#kop{margin-top:34px}#kop .sub{margin-bottom:8px}#kop .two{margin-top:12px}
+.kn{display:flex;gap:10px}#kops .bd{padding-top:16px}#kops .sub{margin-top:10px}
 @media(display-mode:standalone){html,body{height:100vh}}
 #zet{position:fixed;inset:0;z-index:9;background:var(--glas);padding:calc(var(--st) + 28px) 20px calc(var(--sb) + 28px);overflow:auto}#zet div{max-width:390px;margin:auto;background:#031815e0;border:1px solid #ffffff59;border-radius:18px;padding:22px}#zet h1{margin:0 0 12px}#zet li{margin:10px 0}#zet ol{padding-left:22px}
 </style></head><body>
 <div id="app">
-<header id="top" class="glass"><div class="tr"><h1 id="ttl">Kaarten</h1><button class="round acc" id="addF" aria-label="Festival toevoegen" disabled><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div><div id="hp"></div></header>
+<header id="top" class="glass"><div class="tr"><h1 id="ttl">Kaarten</h1><div class="kn"><button class="round" id="kopO" aria-label="Reservekopie"><svg viewBox="0 0 24 24"><path d="M4 9.500h16V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM5.500 4h13L20 9.500H4zM12 12v5M9.700 14.800 12 17l2.300-2.200"/></svg></button><button class="round acc" id="addF" aria-label="Festival toevoegen" disabled><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></div><div id="hp"></div></header>
 
 <p id="note" role="status">Kaarten laden…</p>
-<main class="view" id="v-kaarten" hidden><div id="kTop"></div><input class="search" id="q" type="search" placeholder="Zoek festival of naam" aria-label="Zoek festival of naam" autocomplete="off" enterkeyhint="search"><div id="list"></div><section id="kop"><h2>Reservekopie</h2><p class="sub">Je gegevens staan alleen op deze iPhone. Bewaar af en toe een kopie, bijvoorbeeld in Bestanden of iCloud.</p><p class="sub" id="kopD"></p><div class="two"><button class="btn sec" id="kopM">Kopie maken</button><button class="btn sec" id="kopT">Terugzetten</button></div><input id="kopF" type="file" accept=".json,application/json,text/plain" hidden></section></main>
+<main class="view" id="v-kaarten" hidden><div id="kTop"></div><input class="search" id="q" type="search" placeholder="Zoek festival of naam" aria-label="Zoek festival of naam" autocomplete="off" enterkeyhint="search"><div id="list"></div></main>
 <main class="view" id="v-agenda" hidden></main>
 <main class="view" id="v-geweest" hidden><div class="seg" role="group" aria-label="Toon"><button id="gF" data-a="tab" data-id="f">Festivals</button><button id="gA" data-a="tab" data-id="a">DJ's</button></div><div id="gTop"></div><input class="search" id="qa" type="search" placeholder="Zoek DJ" aria-label="Zoek DJ" autocomplete="off" enterkeyhint="search"><div id="gSrt"></div><div id="gList"></div></main>
 <nav id="tabs" aria-label="Onderdelen"><button id="t-kaarten" data-v="kaarten"><svg viewBox="0 0 24 24"><path d="M4 7h16v3.2a2 2 0 0 0 0 3.6V17H4v-3.2a2 2 0 0 0 0-3.6zM14 7.5v1.5M14 11.2v1.6M14 15v1.5"/></svg>Kaarten</button><button id="t-agenda" data-v="agenda"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>Agenda</button><button id="t-geweest" data-v="geweest"><svg viewBox="0 0 24 24"><path d="m12 4 2.5 5.1 5.6.8-4 4 .9 5.6-5-2.7-5 2.7.9-5.6-4-4 5.6-.8z"/></svg>Geweest</button></nav>
@@ -133,6 +133,7 @@ h2,.bd h3{border-bottom:1px solid var(--line);padding-bottom:8px;margin-left:0;m
 <div class="two" id="wVia"><label>Bij wie<input id="iVia" maxlength="80"></label><label>Wat ik betaal (€)<input id="iViaPrice" inputmode="decimal" placeholder="0,00"></label></div>
 <label id="wNote"><span id="lNote">Notitie (optioneel)</span><input id="iNote" maxlength="200" enterkeyhint="done"></label>
 <button type="button" id="del" class="btn red">Verwijderen</button></form></div></dialog>
+<dialog id="kops" class="sheet" aria-labelledby="kopH"><div class="hd1 glass"><div><h2 id="kopH">Reservekopie</h2><button class="round" id="kopX" aria-label="Sluiten"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div></div><div class="bd"><p>Je gegevens staan alleen op deze iPhone. Bewaar af en toe een kopie, bijvoorbeeld in Bestanden of iCloud.</p><p class="sub" id="kopD"></p></div><div class="ft two"><button class="btn sec" id="kopT">Terugzetten</button><button class="btn" id="kopM">Kopie maken</button></div><input id="kopF" type="file" accept=".json,application/json,text/plain" hidden></dialog>
 <dialog id="ask" aria-labelledby="aT"><h2 id="aT"></h2><p id="aB"></p><div class="two"><button class="btn sec" id="aN">Annuleer</button><button class="btn red" id="aY"></button></div></dialog>
 
 <div id="zet" hidden><div><h1>Zet de app op je beginscherm</h1><p>Zo werkt hij schermvullend en ook zonder internet.</p><ol><li>Tik in Safari op het deelknopje (vierkantje met pijl omhoog).</li><li>Kies "Zet op beginscherm" en tik op "Voeg toe".</li><li>Open de app voortaan met het nieuwe icoon.</li></ol></div></div>
@@ -228,7 +229,7 @@ const closeDet=()=>{sheet=null;hide($('det'))},openDet=(k,id)=>{sheet={k,id};$('
 const closeForm=()=>{D=null;hide($('dlg'))};
 async function tryClose(){if(!D)return closeForm();if(sig()!==initial&&!await ask('Wijzigingen weggooien?','Wat je hebt ingevuld is nog niet opgeslagen.','Weggooien'))return;closeForm()}
 $('cancel').onclick=tryClose;$('hX').onclick=closeDet;
-for(const[d,fn]of[[$('det'),closeDet],[$('dlg'),tryClose]]){
+for(const[d,fn]of[[$('det'),closeDet],[$('dlg'),tryClose],[$('kops'),()=>hide($('kops'))]]){
  d.addEventListener('cancel',e=>{e.preventDefault();fn()});d.addEventListener('click',e=>{if(e.target===d)fn()});
  const h=d.querySelector('.hd1');let y0=null,dy=0;
  h.addEventListener('pointerdown',e=>{if(!e.target.closest('button')){y0=e.clientY;dy=0;h.setPointerCapture(e.pointerId)}});
@@ -447,17 +448,18 @@ async function start(d){
  },()=>{clearTimeout(hush);note('De verbinding met je kaarten is weg. Sluit de pagina en open hem opnieuw.')});
  on('festivals',x=>F=x);on('people',x=>P=x)}
 /* reservekopie */
+const meld=(m,u)=>{hide($('kops'));toast(m,u)};$('kopO').onclick=()=>{laatst();show($('kops'))};$('kopX').onclick=()=>hide($('kops'));
 const laatst=()=>{const d=localStorage.getItem('festivalkaarten-kopie');$('kopD').textContent=d?`Laatste reservekopie: ${day(d)}`:'Nog geen reservekopie gemaakt.'};
 $('kopM').onclick=async()=>{const d=today(),n=`festivalkaarten-${d}.json`,t=JSON.stringify({app:'festivalkaarten',versie:1,gemaakt:d,...db.alles()},null,1),f=new File([t],n,{type:'application/json'});
  try{if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
-  localStorage.setItem('festivalkaarten-kopie',d);laatst();toast('Reservekopie gemaakt')}catch(e){if(e?.name!=='AbortError')toast('Reservekopie maken is niet gelukt.')}};
+  localStorage.setItem('festivalkaarten-kopie',d);laatst();meld('Reservekopie gemaakt')}catch(e){if(e?.name!=='AbortError')meld('Reservekopie maken is niet gelukt.')}};
 $('kopT').onclick=()=>$('kopF').click();
 const goed=d=>{const ob=x=>x&&typeof x==='object'&&!Array.isArray(x),id=k=>/^[\w-]+$/.test(k)&&k!=='__proto__';return ob(d)&&ob(d.festivals)&&ob(d.people)&&Object.entries(d.festivals).every(([k,f])=>id(k)&&ob(f)&&typeof f.name==='string')&&Object.entries(d.people).every(([k,p])=>id(k)&&ob(p)&&typeof p.name==='string'&&Object.hasOwn(d.festivals,p.fid))};
 $('kopF').onchange=async()=>{const f=$('kopF').files[0];if(!f)return;let d;try{d=JSON.parse(await f.text())}catch(e){}$('kopF').value='';
- if(!goed(d))return toast('Dit is geen reservekopie van deze app.');
+ if(!goed(d))return meld('Dit is geen reservekopie van deze app.');
  const n=Object.keys(d.festivals).length,p=Object.keys(d.people).length;
  if(!await ask('Gegevens terugzetten?',`In dit bestand staan ${many(n,'festival','festivals')} en ${many(p,'persoon','personen')}.${F.length||P.length?' Wat nu in de app staat, wordt vervangen.':''}`,'Terugzetten','Annuleer',false))return;
- try{const oud=db.vervang({festivals:d.festivals,people:d.people});toast('Teruggezet',()=>db.vervang(oud))}catch(e){fail(e)}};
+ try{const oud=db.vervang({festivals:d.festivals,people:d.people});meld('Teruggezet',()=>db.vervang(oud))}catch(e){{hide($('kops'));fail(e)}}};
 laatst();
 const hot=null;hot?.snapshot?.(()=>({dlg:D?{...D,v:vals()}:null,q:$('q').value,view,cal,sheet,tab}));
 hot?.ready?hot.ready(start):start(hot?.data??{});
